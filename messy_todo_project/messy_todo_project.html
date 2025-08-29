@@ -1,0 +1,155 @@
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Messy ToDo</title>
+</head>
+<body>
+  <h1>Todo List</h1>
+  <input id="taskInput" type="text">
+  <button onclick="addTask()">Add Task</button>
+  <ul id="taskList"></ul>
+
+  <script>
+    var data = [];
+    var counter = 0;
+
+    function addTask() {
+      var a = document.getElementById("taskInput");
+      var task = a.value;
+      if (task !== "" && task !== " ") {
+        data[counter] = {
+          id: counter,
+          name: task,
+          done: false
+        };
+        counter++;
+        a.value = "";
+        b();
+      }
+    }
+
+    function b() {
+      var ul = document.getElementById("taskList");
+      ul.innerHTML = "";
+      for (let j = 0; j < data.length; j++) {
+        if (typeof data[j] !== "undefined") {
+          var li = document.createElement("li");
+          li.innerHTML = data[j].name + 
+            " <button onclick='toggle(" + j + ")'>Toggle</button> " +
+            " <button onclick='deleteTask(" + j + ")'>Delete</button>";
+          if (data[j].done === true) {
+            li.style.textDecoration = "line-through";
+          }
+          ul.appendChild(li);
+        }
+      }
+    }
+
+    function toggle(index) {
+      if (data[index].done === false) {
+        data[index].done = true;
+      } else {
+        data[index].done = false;
+      }
+      b();
+    }
+
+    function deleteTask(i) {
+      data[i] = undefined; // BAD PRACTICE: Leaves holes in array
+      b();
+    }
+
+    // Extra confusing logic
+    setInterval(() => {
+      var allDone = true;
+      for (var z = 0; z < data.length; z++) {
+        if (data[z] && data[z].done === false) {
+          allDone = false;
+        }
+      }
+      if (allDone && data.length > 0) {
+        console.log("All tasks done!");
+      }
+    }, 10000);
+
+  </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title> ToDo</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    li.done { text-decoration: line-through; color: gray; }
+    button { margin-left: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Todo List</h1>
+  <input id="taskInput" type="text" placeholder="Enter a task...">
+  <button id="addBtn">Add Task</button>
+  <ul id="taskList"></ul>
+
+  <script>
+    let tasks = [];
+// اضافة التاسكات
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const name = input.value.trim();
+      if (!name) return;
+
+      tasks.push({ id: Date.now(), name, done: false });
+      input.value = "";
+      renderTasks();
+    }
+
+    // ظهور التاسكات
+    function renderTasks() {
+      const ul = document.getElementById("taskList");
+      ul.innerHTML = "";
+      tasks.forEach(task => {
+        const li = document.createElement("li");
+        li.className = task.done ? "done" : "";
+        li.textContent = task.name;
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.textContent = "Toggle";
+        toggleBtn.onclick = () => toggleTask(task.id);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.onclick = () => deleteTask(task.id);
+
+        li.appendChild(toggleBtn);
+        li.appendChild(deleteBtn);
+        ul.appendChild(li);
+      });
+    }
+
+    // قلب حالة التاسك
+    function toggleTask(id) {
+      const task = tasks.find(t => t.id === id);
+      if (task) task.done = !task.done;
+      renderTasks();
+    }
+
+    // حذف التاسك
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      renderTasks();
+    }
+
+    // متابعة لو كله خلص
+    setInterval(() => {
+      if (tasks.length && tasks.every(t => t.done)) {
+        console.log("All tasks done!");
+      }
+    }, 5000);
+
+    // Event Listener للزرار
+    document.getElementById("addBtn").addEventListener("click", addTask);
+  </script>
+</body>
+</html>
